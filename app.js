@@ -2007,6 +2007,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const dayEvents = localEvents.filter(e => e.day === day);
 
+        // Special crossed-out event on December 20
+        if (month === 11 && day === 20) {
+            elements.eventsContainer.innerHTML = '';
+            const listHeader = document.createElement('h3');
+            listHeader.className = 'events-list-title';
+            listHeader.textContent = `Schedule for December 20, ${year}`;
+            elements.eventsContainer.appendChild(listHeader);
+
+            const item = document.createElement('div');
+            item.className = 'event-item';
+            item.innerHTML = `
+                <h4 style="text-decoration: line-through; opacity: 0.75;">Year end Thanksgiving party</h4>
+            `;
+            elements.eventsContainer.appendChild(item);
+            return;
+        }
+
         // Include recurring weekly assemblies if not already listed
         const recurringEvents = [];
         if (dayOfWeek === 0 && dayEvents.length === 0) {
@@ -2115,7 +2132,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Mark if day has church events (or regular Sunday/Wednesday assembly)
             const dayOfWeek = new Date(year, month, day).getDay();
-            const hasEvent = localEvents.some(e => e.day === day) || dayOfWeek === 0 || dayOfWeek === 3;
+            const isDec20 = (month === 11 && day === 20);
+            if (isDec20) {
+                dayCell.style.textDecoration = 'line-through';
+                dayCell.style.opacity = '0.65';
+            }
+            const hasEvent = isDec20 || localEvents.some(e => e.day === day) || dayOfWeek === 0 || dayOfWeek === 3;
             if (hasEvent) {
                 dayCell.classList.add('has-event');
             }

@@ -178,7 +178,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .section {
-    padding: 100px 0;
+    padding: 130px 0 100px;
     opacity: 1;
     transition: opacity var(--transition-medium);
 }
@@ -338,6 +338,7 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
 }
 
 /* Logo styling */
@@ -350,12 +351,15 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1.35rem;
     color: var(--primary-color);
     letter-spacing: 0.5px;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .logo svg {
     width: 42px;
     height: 42px;
     fill: none;
+    flex-shrink: 0;
 }
 
 .logo-sub {
@@ -367,6 +371,7 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: 1.5px;
     text-transform: uppercase;
     margin-top: -2px;
+    white-space: nowrap;
 }
 
 /* Nav Menu */
