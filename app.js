@@ -1994,31 +1994,78 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Fetch and render calendar events
-    const fetchEvents = async () => {
-        try {
-            const { data, error } = await supabase
-                .from('calendar_events')
-                .select('*')
-                .order('day', { ascending: true });
-            
-            if (error) throw error;
-            localEvents = data || [];
-            renderCalendar();
-        } catch (err) {
-            console.error("Error fetching calendar events from Supabase:", err);
-            // Dynamic fallback if project is paused or offline
-            localEvents = [];
-            renderCalendar();
-        }
-    };
-
-    fetchSermons();
-    fetchEvents();
-
     // ----------------------------------------------------
     // 7. Dynamic Calendar Engine
     // ----------------------------------------------------
+    const renderEventsForDay = (day) => {
+        if (!elements.eventsContainer) return;
+
+        const date = state.calendarDate;
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        const dayOfWeek = new Date(year, month, day).getDay();
+
+        const dayEvents = localEvents.filter(e => e.day === day);
+
+        // Include recurring weekly assemblies if not already listed
+        const recurringEvents = [];
+        if (dayOfWeek === 0 && dayEvents.length === 0) {
+            recurringEvents.push(
+                {
+                    time: '9:00 AM - 10:00 AM',
+                    title: 'Sunday Bible Study',
+                    desc: 'Scriptural classes for adults, youth, and children at the Tabunoc Assembly Hall.'
+                },
+                {
+                    time: '10:00 AM - 11:30 AM',
+                    title: 'Sunday Worship Service',
+                    desc: 'A cappella singing, prayer, preaching, the Lord\'s Supper, and fellowship.'
+                }
+            );
+        } else if (dayOfWeek === 3 && dayEvents.length === 0) {
+            recurringEvents.push({
+                time: '7:30 PM - 8:30 PM',
+                title: 'Wednesday Midweek Bible Study & Prayer',
+                desc: 'Open Scripture discussion and congregational prayer meeting.'
+            });
+        }
+
+        const allEvents = [...dayEvents, ...recurringEvents];
+
+        elements.eventsContainer.innerHTML = '';
+
+        const listHeader = document.createElement('h3');
+        listHeader.className = 'events-list-title';
+
+        const monthNames = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+        const monthName = monthNames[month];
+        listHeader.textContent = `Schedule for ${monthName} ${day}, ${year}`;
+        elements.eventsContainer.appendChild(listHeader);
+
+        if (allEvents.length === 0) {
+            const noEvents = document.createElement('p');
+            noEvents.style.color = 'var(--text-light)';
+            noEvents.style.fontStyle = 'italic';
+            noEvents.style.marginTop = '20px';
+            noEvents.textContent = 'No assemblies scheduled for this date. Check Sundays and Wednesdays for regular Bible studies and worship assemblies.';
+            elements.eventsContainer.appendChild(noEvents);
+        } else {
+            allEvents.forEach(evt => {
+                const item = document.createElement('div');
+                item.className = 'event-item';
+                item.innerHTML = `
+                    <div class="event-time-badge">${evt.time}</div>
+                    <h4>${evt.title}</h4>
+                    <p>${evt.desc}</p>
+                `;
+                elements.eventsContainer.appendChild(item);
+            });
+        }
+    };
+
     const renderCalendar = () => {
         if (!elements.calendarDaysContainer) return;
 
@@ -2031,11 +2078,17 @@ document.addEventListener('DOMContentLoaded', () => {
             'January', 'February', 'March', 'April', 'May', 'June',
             'July', 'August', 'September', 'October', 'November', 'December'
         ];
-        elements.calendarMonthYear.textContent = `${monthNames[month]} ${year}`;
+        if (elements.calendarMonthYear) {
+            elements.calendarMonthYear.textContent = `${monthNames[month]} ${year}`;
+        }
 
         // Get first day of month and total days
         const firstDayIndex = new Date(year, month, 1).getDay();
         const totalDays = new Date(year, month + 1, 0).getDate();
+
+        if (state.selectedCalendarDay > totalDays) {
+            state.selectedCalendarDay = 1;
+        }
 
         elements.calendarDaysContainer.innerHTML = '';
 
@@ -2056,10 +2109,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const today = new Date();
             if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
                 dayCell.classList.add('current-day');
+            } else if (day === state.selectedCalendarDay) {
+                dayCell.style.borderColor = 'var(--secondary-color)';
             }
 
-            // Mark if day has church events
-            const hasEvent = localEvents.some(e => e.day === day);
+            // Mark if day has church events (or regular Sunday/Wednesday assembly)
+            const dayOfWeek = new Date(year, month, day).getDay();
+            const hasEvent = localEvents.some(e => e.day === day) || dayOfWeek === 0 || dayOfWeek === 3;
             if (hasEvent) {
                 dayCell.classList.add('has-event');
             }
@@ -2067,7 +2123,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dayCell.addEventListener('click', () => {
                 state.selectedCalendarDay = day;
                 renderEventsForDay(day);
-                
+
                 // Toggle active style
                 document.querySelectorAll('.calendar-day-cell').forEach(c => c.style.borderColor = 'transparent');
                 if (!dayCell.classList.contains('current-day')) {
@@ -2078,50 +2134,51 @@ document.addEventListener('DOMContentLoaded', () => {
             elements.calendarDaysContainer.appendChild(dayCell);
         }
 
-        // Display current date's events by default
+        // Display selected date's events
         renderEventsForDay(state.selectedCalendarDay);
     };
 
-    const renderEventsForDay = (day) => {
-        if (!elements.eventsContainer) return;
+    // Wire up Previous / Next Month buttons
+    const prevMonthBtn = document.querySelector('[aria-label="Previous Month"]');
+    const nextMonthBtn = document.querySelector('[aria-label="Next Month"]');
+    if (prevMonthBtn) {
+        prevMonthBtn.addEventListener('click', () => {
+            state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() - 1, 1);
+            state.selectedCalendarDay = 1;
+            renderCalendar();
+        });
+    }
+    if (nextMonthBtn) {
+        nextMonthBtn.addEventListener('click', () => {
+            state.calendarDate = new Date(state.calendarDate.getFullYear(), state.calendarDate.getMonth() + 1, 1);
+            state.selectedCalendarDay = 1;
+            renderCalendar();
+        });
+    }
 
-        const dayEvents = localEvents.filter(e => e.day === day);
-        
-        elements.eventsContainer.innerHTML = '';
-        
-        const listHeader = document.createElement('h3');
-        listHeader.className = 'events-list-title';
-        
-        const date = state.calendarDate;
-        const monthNames = [
-            'January', 'February', 'March', 'April', 'May', 'June',
-            'July', 'August', 'September', 'October', 'November', 'December'
-        ];
-        const monthName = monthNames[date.getMonth()];
-        const year = date.getFullYear();
-        listHeader.textContent = `Schedule for ${monthName} ${day}, ${year}`;
-        elements.eventsContainer.appendChild(listHeader);
+    // Fetch and render calendar events
+    const fetchEvents = async () => {
+        try {
+            const { data, error } = await supabase
+                .from('calendar_events')
+                .select('*')
+                .order('day', { ascending: true });
 
-        if (dayEvents.length === 0) {
-            const noEvents = document.createElement('p');
-            noEvents.style.color = 'var(--text-light)';
-            noEvents.style.fontStyle = 'italic';
-            noEvents.style.marginTop = '20px';
-            noEvents.textContent = 'No assemblies scheduled for this date. Check Sundays for regular Bible studies and fellowship worship assemblies.';
-            elements.eventsContainer.appendChild(noEvents);
-        } else {
-            dayEvents.forEach(evt => {
-                const item = document.createElement('div');
-                item.className = 'event-item';
-                item.innerHTML = `
-                    <div class="event-time-badge">${evt.time}</div>
-                    <h4>${evt.title}</h4>
-                    <p>${evt.desc}</p>
-                `;
-                elements.eventsContainer.appendChild(item);
-            });
+            if (error) throw error;
+            localEvents = data || [];
+            renderCalendar();
+        } catch (err) {
+            console.error("Error fetching calendar events from Supabase:", err);
+            // Dynamic fallback if project is paused or offline
+            localEvents = [];
+            renderCalendar();
         }
     };
+
+    // Render calendar immediately so it never appears blank while Supabase loads
+    renderCalendar();
+    fetchSermons();
+    fetchEvents();
 
     // ----------------------------------------------------
     // 11. Leaflet Interactive Map Engine
