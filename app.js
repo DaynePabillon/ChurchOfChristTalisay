@@ -2045,7 +2045,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (dayOfWeek === 3 && dayEvents.length === 0) {
             recurringEvents.push({
                 time: '7:30 PM - 8:30 PM',
-                title: 'Wednesday Midweek Bible Study & Prayer',
+                title: 'Wednesday Devotionals',
                 desc: 'Open Scripture discussion and congregational prayer meeting.'
             });
         }
