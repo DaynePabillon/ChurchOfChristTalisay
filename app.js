@@ -2032,12 +2032,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (dayOfWeek === 0 && dayEvents.length === 0) {
             recurringEvents.push(
                 {
-                    time: '9:00 AM - 10:00 AM',
+                    time: '10:00 AM - 11:00 AM',
                     title: 'Sunday Bible Study',
                     desc: 'Scriptural classes for adults, youth, and children at the Tabunoc Assembly Hall.'
                 },
                 {
-                    time: '10:00 AM - 11:30 AM',
+                    time: '11:00 AM - 12:30 PM',
                     title: 'Sunday Worship Service',
                     desc: 'A cappella singing, prayer, preaching, the Lord\'s Supper, and fellowship.'
                 }
