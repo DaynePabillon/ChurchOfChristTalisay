@@ -2498,7 +2498,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 img.category === 'fellowship' ? 'Worship & Fellowship' : 
                 img.category === 'baptism' ? 'Baptisms' : 
                 img.category === 'kids' ? 'Kids Ministry' : 
-                img.category === 'ladies' ? 'Ladies Ministry' : 'Home Bible Studies';
+                img.category === 'ladies' ? 'Ladies Ministry' :
+                img.category === 'community' ? 'Community Outreach' : 'Home Bible Studies';
 
             item.innerHTML = `
                 <img src="${img.src}" alt="${categoryLabel}" loading="lazy">
