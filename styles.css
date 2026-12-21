@@ -97,6 +97,7 @@ html {
     scroll-behavior: smooth;
     font-size: 16px;
     height: 100%;
+    overflow-x: hidden;
 }
 
 body {
@@ -1908,18 +1909,21 @@ h1, h2, h3, h4, h5, h6 {
         top: 100%;
         left: 0;
         width: 100%;
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
         background-color: var(--card-bg);
         border-bottom: 1px solid var(--border-color);
         padding: 20px;
         box-shadow: var(--shadow-md);
         gap: 12px;
         align-items: stretch;
+        z-index: 1001;
     }
 }
 
 @media (max-width: 768px) {
     .section {
-        padding: 60px 0;
+        padding: 115px 0 60px;
     }
     .section-header h2 {
         font-size: 2rem;
@@ -1929,6 +1933,21 @@ h1, h2, h3, h4, h5, h6 {
     }
     .form-row {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.1rem;
+        gap: 8px;
+    }
+    .logo svg {
+        width: 34px;
+        height: 34px;
+    }
+    .logo-sub {
+        font-size: 0.65rem;
+        letter-spacing: 1px;
     }
 }
 
