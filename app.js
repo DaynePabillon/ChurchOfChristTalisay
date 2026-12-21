@@ -3,6 +3,9 @@
    Interactivity & App Logic (Theme, Router, Media, Prayer, Calendar)
    ========================================================================== */
 
+import { inject } from '@vercel/analytics';
+inject();
+
 document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------------------
     // Supabase DB Client Connection
