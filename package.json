@@ -1,0 +1,13 @@
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node -e \"const fs = require('fs'); const path = require('path'); const copy = (src, dest) => { if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true }); fs.readdirSync(src).forEach(file => { const s = path.join(src, file), d = path.join(dest, file); if (fs.lstatSync(s).isDirectory()) copy(s, d); else fs.copyFileSync(s, d); }); }; ['Pictures', 'Fellowship Pictures', 'Kids Ministry', 'Ladies Ministry', 'Baptism Pictures', 'Bible study Pictures', 'Community Outreach'].forEach(dir => { const src = path.join(process.cwd(), dir); if (fs.existsSync(src)) copy(src, path.join(process.cwd(), 'dist', dir)); }); console.log('Assets copied.');\"",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "pg": "^8.21.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

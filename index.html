@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Church of Christ - Tabunoc, Talisay City, Cebu</title>
+
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description"
+        content="Welcome to the Church of Christ in Tabunoc, Talisay City, Cebu. We are a Bible-centric, non-denominational congregation striving to worship in spirit and truth. Join our assemblies!">
+    <meta name="keywords"
+        content="Church of Christ, Tabunoc, Talisay City, Cebu, Church of Christ Cebu, Talisay City Church, Biblical Worship, Bible Study Cebu, Non-denominational Church Cebu">
+    <meta name="author" content="Church of Christ - Tabunoc">
+
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Leaflet.js Interactive Map Styles -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+<body>
+
+    <!-- ==========================================
+         Header Navigation & Logo
+         ========================================== -->
+    <header class="main-header glass-panel" id="mainHeader">
+        <div class="container nav-wrapper">
+            <!-- Brand Logo -->
+            <a href="#" class="logo" id="headerLogo" data-section="home">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="crossGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6b1d2f" />
+                            <stop offset="100%" stop-color="#d4af37" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Elegant Fellowship circle -->
+                    <circle cx="50" cy="50" r="40" stroke="url(#crossGrad)" stroke-width="2.5" stroke-dasharray="6 3" />
+                    <!-- Minimalist cross -->
+                    <path d="M50 20 V80 M32 42 H68" stroke="url(#crossGrad)" stroke-width="6" stroke-linecap="round" />
+                </svg>
+                <div>
+                    Church of Christ
+                    <span class="logo-sub">Tabunoc, Talisay City</span>
+                </div>
+            </a>
+
+            <!-- Menu Navigation Links -->
+            <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+                <a href="#home" class="nav-link active" data-section="home" id="navHome">Home</a>
+                <a href="#about" class="nav-link" data-section="about" id="navAbout">About Us</a>
+                <a href="#leadership" class="nav-link" data-section="leadership" id="navLeadership">Leadership</a>
+                <a href="#expect" class="nav-link" data-section="what-to-expect" id="navExpect">What to Expect</a>
+                <a href="#sermons" class="nav-link" data-section="sermons" id="navSermons">Sermons</a>
+                <a href="#ministries" class="nav-link" data-section="ministries" id="navMinistries">Ministries</a>
+                <a href="#gallery" class="nav-link" data-section="gallery" id="navGallery">Gallery</a>
+                <a href="#calendar" class="nav-link" data-section="calendar" id="navCalendar">Events</a>
+                <a href="#contact" class="nav-link" data-section="contact" id="navContact">Contact</a>
+            </nav>
+
+            <!-- Quick Action controls & Theme toggle -->
+            <div class="header-actions">
+                <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme">
+                    <!-- Sun SVG icon -->
+                    <svg class="sun-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon SVG icon -->
+                    <svg class="moon-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open navigation menu">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         Hero Showcase Section
+         ========================================== -->
+    <section class="hero-section section" id="home">
+        <div class="hero-arch-overlay"></div>
+        <div class="container">
+            <div class="hero-grid" style="display: block; text-align: center;">
+                <div class="hero-content" style="padding: 20px 0; margin: 0 auto; max-width: 800px;">
+                    <span class="hero-tagline" id="heroTagline">Scriptural • Faithful • Loving</span>
+                    <h1 id="heroHeading">Speak as the Oracles of God</h1>
+                    <p id="heroDescription">Welcome to the Church of Christ at Tabunoc, Talisay City, Cebu. We are
+                        committed
+                        to restoring New Testament Christianity in faith, doctrine, and fellowship.</p>
+
+                    <div class="hero-buttons" style="justify-content: center;">
+                        <a href="#expect" class="btn btn-secondary btn-nav-trigger" data-section="what-to-expect"
+                            id="heroPrimaryBtn">What to Expect</a>
+                        <a href="#contact" class="btn btn-outline btn-nav-trigger" data-section="contact"
+                            id="heroSecondaryBtn" style="color:#ffffff; border-color:#ffffff;">Plan Your Visit</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Service Schedules Cards -->
+            <div class="hero-info-grid">
+                <div class="hero-info-card">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <h3>Sunday Assemblies</h3>
+                    <p>9:00 AM Bible Study<br>10:00 AM Worship Service<br>Tabunoc Assembly Hall</p>
+                </div>
+                <div class="hero-info-card">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <h3>Wednesday Study</h3>
+                    <p>7:30 PM Midweek Bible Study & Prayer Meeting<br>Open Scripture discussion</p>
+                </div>
+                <div class="hero-info-card">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <h3>Our Location</h3>
+                    <p>South Road, Tabunoc,<br>Talisay City, Cebu,<br>Philippines 6045</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         About & Core Beliefs Section
+         ========================================== -->
+    <section class="section hidden" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Who We Are</h2>
+                <p>Establishing our faith and practice solely on the authority of God's holy word.</p>
+            </div>
+
+            <!-- Mission & Vision Grid -->
+            <div class="about-grid" style="margin-bottom: 60px;">
+                <div class="card"
+                    style="border-left: 5px solid var(--primary-color); background: var(--bg-secondary); height: 100%; display: flex; flex-direction: column; justify-content: start;">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div class="icon-wrapper"
+                            style="width: 50px; height: 50px; border-radius: 50%; background-color: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;">
+                            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"
+                                style="width: 24px; height: 24px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="6"></circle>
+                                <circle cx="12" cy="12" r="2"></circle>
+                            </svg>
+                        </div>
+                        <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin: 0;">Our Mission</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 1.05rem;">To seek and save the lost in Talisay
+                        City through the preaching of the pure, unadulterated gospel of Jesus Christ, teaching them to
+                        observe all things commanded by Him, and replicating the simple, faithful pattern of New
+                        Testament Christianity.</p>
+                </div>
+
+                <div class="card"
+                    style="border-left: 5px solid var(--secondary-color); background: var(--bg-secondary); height: 100%; display: flex; flex-direction: column; justify-content: start;">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div class="icon-wrapper"
+                            style="width: 50px; height: 50px; border-radius: 50%; background-color: var(--secondary-color); display: flex; align-items: center; justify-content: center; color: var(--primary-dark); flex-shrink: 0;">
+                            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"
+                                style="width: 24px; height: 24px;">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin: 0;">Our Vision</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 1.05rem;">To be a congregation where numbers do
+                        not overshadow souls striving collectively so that every member, regardless of size, is guided
+                        to eternal salvation in heaven, built upon the firm, scriptural foundation of strong covenant
+                        marriages between husband and wife and to have a strong family unit </p>
+                </div>
+            </div>
+
+            <!-- Ministry Focus Section -->
+            <div class="card"
+                style="background: linear-gradient(135deg, var(--card-bg), var(--bg-tertiary)); border-left: 5px solid var(--primary-color); margin-bottom: 60px; padding: 40px;">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                    <div class="icon-wrapper"
+                        style="width: 50px; height: 50px; border-radius: 50%; background-color: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"
+                            style="width: 24px; height: 24px;">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin: 0;">Our Ministry Focus</h3>
+                </div>
+                <div class="about-grid" style="grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start;">
+                    <div>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 1.05rem;">We believe
+                            every member of the body of Christ has a spiritual role to play. Our ministries are designed
+                            to build up the church internally and expand our outreach to the community of Tabunoc and
+                            the surrounding areas of Talisay City.</p>
+                        <p style="color: var(--text-secondary); font-size: 1.05rem;">From children's bible classes to
+                            youth devotionals, individual home bible studies, and charitable outreach programs, we seek
+                            to serve in love as Christ served.</p>
+                    </div>
+                    <div
+                        style="background: var(--bg-secondary); padding: 24px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color);">
+                        <ul style="display: flex; flex-direction: column; gap: 12px; padding: 0;">
+                            <li style="display: flex; align-items: flex-start; gap: 12px;">
+                                <span style="color: var(--primary-color); font-weight: bold; margin-top: 2px;">✔</span>
+                                <span><strong>Weekly devotionals:</strong>Every weeks we schedule time for devotionals
+                                    at out members houses</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 12px;">
+                                <span style="color: var(--primary-color); font-weight: bold; margin-top: 2px;">✔</span>
+                                <span><strong>Mens Ministrial Meeting:</strong> Sharing the gospel through home studies
+                                    and open
+                                    studies.</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 12px;">
+                                <span style="color: var(--primary-color); font-weight: bold; margin-top: 2px;">✔</span>
+                                <span><strong>Ladies Fellowship:</strong> Every month, in different area's in Cebu,
+                                    there will be a ladies fellowship across the congregations</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 12px;">
+                                <span style="color: var(--primary-color); font-weight: bold; margin-top: 2px;">✔</span>
+                                <span><strong>Couples: </strong>We have couple's seminar to teach
+                                    all
+                                    couples the proper way of marriege</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 12px;">
+                                <span style="color: var(--primary-color); font-weight: bold; margin-top: 2px;">✔</span>
+                                <span><strong>Single's Seminar:</strong>To teach single's how to properly behave as a
+                                    single of the church, to be pure before marriange.</span>
+                            </li>
+                        </ul>
+                        <div style="margin-top: 20px;">
+                            <a href="#ministries" class="btn btn-primary btn-nav-trigger" data-section="ministries"
+                                style="padding: 10px 20px; font-size: 0.85rem; width: 100%;">Explore Our Ministries</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Values Section -->
+            <div style="text-align: center; margin-top: 60px; margin-bottom: 40px;">
+                <h3 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--primary-color);">What We
+                    Believe</h3>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 12px auto 0 auto;">Our core values and
+                    beliefs are anchored solely in the Word of God, outlining the scriptural path to salvation and
+                    Christian growth.</p>
+            </div>
+
+            <div class="values-salvation-layout" style="margin-bottom: 80px;">
+                <!-- Left Column: The Bible -->
+                <div class="bible-authority-card card glass-panel"
+                    style="border-top: 5px solid var(--primary-color); padding: 40px; height: fit-content; display: flex; flex-direction: column; align-items: center; text-align: center;">
+                    <div class="icon-wrapper"
+                        style="width: 72px; height: 72px; border-radius: 50%; background-color: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white; margin-bottom: 24px; box-shadow: var(--shadow-md);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" style="width: 36px; height: 36px;">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"></path>
+                        </svg>
+                    </div>
+                    <h3
+                        style="font-family: var(--font-heading); font-size: 1.8rem; margin: 0 0 16px 0; color: var(--primary-color);">
+                        The Holy Bible</h3>
+                    <p
+                        style="font-size: 1.1rem; line-height: 1.6; color: var(--text-primary); font-weight: 500; font-style: italic; margin-bottom: 20px;">
+                        "What the church offers is not tradition but the word of God that is the Bible, you will be
+                        disappointed if you’re here and expect to follow the tradition of the world."
+                    </p>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                        We reject human dogmas, creeds, and worldly traditions. The scriptures serve as our complete,
+                        infallible guide for faith, doctrine, and congregation life.
+                    </p>
+                </div>
+
+                <!-- Right Column: Salvation Path -->
+                <div class="salvation-path-container">
+                    <h3
+                        style="font-family: var(--font-heading); font-size: 1.8rem; margin: 0 0 24px 0; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 12px; display: flex; align-items: center; gap: 12px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            style="width: 28px; height: 28px; color: var(--secondary-color);">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        The Path of Salvation
+                    </h3>
+
+                    <div class="salvation-steps">
+                        <!-- Step 1 -->
+                        <div class="salvation-step-item">
+                            <div class="step-badge">1</div>
+                            <h4
+                                style="font-size: 1.15rem; font-weight: 700; margin: 0 0 8px 0; color: var(--text-primary);">
+                                We must realize we are a sinner.</h4>
+                            <div class="verse-reference-badge">Romans 3:23</div>
+                            <blockquote>
+                                "...for all have sinned and fall short of the glory of God..."
+                            </blockquote>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="salvation-step-item">
+                            <div class="step-badge">2</div>
+                            <h4
+                                style="font-size: 1.15rem; font-weight: 700; margin: 0 0 8px 0; color: var(--text-primary);">
+                                We must realize that only Jesus’ blood can save us through faith in Him.</h4>
+                            <div class="verse-reference-badge">Ephesians 2:8-9</div>
+                            <blockquote>
+                                "For by grace you have been saved through faith; and this is not of yourselves, it is
+                                the gift of God; not a result of works, so that no one may boast."
+                            </blockquote>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="salvation-step-item">
+                            <div class="step-badge">3</div>
+                            <h4
+                                style="font-size: 1.15rem; font-weight: 700; margin: 0 0 8px 0; color: var(--text-primary);">
+                                We need to realize that we need to repent.</h4>
+                            <div class="verse-reference-badge">Acts 2:38</div>
+                            <blockquote>
+                                "Peter replied, 'Repent and be baptized, every one of you, in the name of Jesus Christ
+                                for the forgiveness of your sins. And you will receive the gift of the Holy Spirit.'"
+                            </blockquote>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="salvation-step-item">
+                            <div class="step-badge">4</div>
+                            <h4
+                                style="font-size: 1.15rem; font-weight: 700; margin: 0 0 8px 0; color: var(--text-primary);">
+                                We must realize that we need to be baptized in Jesus.</h4>
+                            <div class="verse-reference-badge">Romans 6:3-4</div>
+                            <blockquote>
+                                "Or do you not know that all of us who have been baptized into Christ Jesus have been
+                                baptized into His death? 4 Therefore we have been buried with Him through baptism into
+                                death, so that, just as Christ was raised from the dead through the glory of the Father,
+                                so we too may walk in newness of life."
+                            </blockquote>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="salvation-step-item">
+                            <div class="step-badge">5</div>
+                            <h4
+                                style="font-size: 1.15rem; font-weight: 700; margin: 0 0 8px 0; color: var(--text-primary);">
+                                Our life as a Christian does not end with baptism, we need to realize we need to be
+                                disciples of Jesus Christ and follow Him until the end.</h4>
+                            <div class="verse-reference-badge">Matthew 28:18-19</div>
+                            <blockquote>
+                                "And Jesus came up and spoke to them, saying, 'All authority in heaven and on earth has
+                                been given to Me. Go, therefore, and make disciples of all the nations, baptizing them
+                                in the name of the Father and the Son and the Holy Spirit...'"
+                            </blockquote>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div class="salvation-step-item">
+                            <div class="step-badge">6</div>
+                            <h4
+                                style="font-size: 1.15rem; font-weight: 700; margin: 0 0 8px 0; color: var(--text-primary);">
+                                After baptism we are added to the church, Jesus will add you to the church and not man.
+                            </h4>
+                            <div class="verse-reference-badge">Acts 2:41-47</div>
+                            <blockquote>
+                                "...those who received his word were baptized, and there were added that day about three
+                                thousand souls... And the Lord added to their number day by day those who were being
+                                saved."
+                            </blockquote>
+                        </div>
+
+                        <!-- Step 7 -->
+                        <div class="salvation-step-item">
+                            <div class="step-badge">7</div>
+                            <h4
+                                style="font-size: 1.15rem; font-weight: 700; margin: 0 0 8px 0; color: var(--text-primary);">
+                                Grow in the gifts and talent that God has given to us.</h4>
+                            <div class="verse-reference-badge">Ephesians 4:11-16</div>
+                            <blockquote>
+                                "...but speaking the truth in love, we are to grow up in all aspects into Him who is the
+                                head, even Christ, from whom the whole body, being fitted and held together by what
+                                every joint supplies... causes the growth of the body for the building up of itself in
+                                love."
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            </section>
+
+    <!-- ==========================================
+         Leadership Section
+         ========================================== -->
+    <section class="section hidden" id="leadership">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Leadership Team</h2>
+                <p>Dedicated spiritual shepherds, ministers, and servants overseeing the flock in Tabunoc, Talisay City.</p>
+            </div>
+            <div class="leaders-grid">
+                <!-- Leader Card 1: Elder -->
+                <div class="leader-card">
+                    <div class="leader-photo-placeholder" style="background: none;">
+                        <img src="Pictures/Leader_Bald_Glasses.png" alt="Brother Jethro Neil Sendiong Cutamora" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <div class="leader-info">
+                        <h4>Brother Jethro Neil Sendiong Cutamora</h4>
+                        <p>Providing spiritual guidance, pastoral oversight, and guarding the doctrine of the local body according to biblical qualifications.</p>
+                    </div>
+                </div>
+
+                <!-- Leader Card 2: Minister -->
+                <div class="leader-card">
+                    <div class="leader-photo-placeholder" style="background: none;">
+                        <img src="Pictures/Brother Wayne Leader.jpg" alt="Brother Wayne Pabillon" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <div class="leader-info">
+                        <h4>Brother Wayne Pabillon</h4>
+                        <p>Dedicated to preaching the unsearchable riches of Christ, teaching home bible studies, and coordinating congregation work in Talisay City.</p>
+                    </div>
+                </div>
+
+                <!-- Leader Card 3: Theologist/Bible Study -->
+                <div class="leader-card">
+                    <div class="leader-photo-placeholder" style="background: none;">
+                        <img src="Pictures/Melmar Picture.jpg" alt="Brother Melmar" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <div class="leader-info">
+                        <h4>Brother Melmar</h4>
+                        <p>Dedicated to deep scriptural research, organizing weekly Bible studies, and guiding souls in understanding the pure doctrines of the New Testament.</p>
+                    </div>
+                </div>
+
+                <!-- Leader Card 4: Deacon -->
+                <div class="leader-card">
+                    <div class="leader-photo-placeholder" style="background: none;">
+                        <img src="Pictures/Leader_Warriors_Cap.png" alt="Brother Placeholder" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <div class="leader-info">
+                        <h4>Brother Placeholder</h4>
+                        <p>Serving the local flock and Tabunoc families through coordinated physical ministries, benevolent deeds, and assembly organization.</p>
+                    </div>
+                </div>
+
+                <!-- Leader Card 5: Deacon -->
+                <div class="leader-card">
+                    <div class="leader-photo-placeholder" style="background: none;">
+                        <img src="Pictures/Leader_Suit.png" alt="Brother Ramil Bucao" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <div class="leader-info">
+                        <h4>Brother Ramil Bucao</h4>
+                        <p>Assisting the congregation in stewardship, coordinating study resources, keeping records, and maintaining order in local assemblies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         What to Expect Section
+         ========================================== -->
+    <section class="section hidden" id="what-to-expect">
+        <div class="container">
+            <div class="section-header">
+                <h2>What to Expect</h2>
+                <p>We want you to feel welcome and comfortable when you visit us in Tabunoc. Here is what you can expect
+                    during our assemblies.</p>
+            </div>
+
+            <div class="about-grid" style="margin-bottom: 60px;">
+                <!-- Left: Worship details -->
+                <div class="card" style="border-left: 5px solid var(--primary-color);">
+                    <h3
+                        style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 20px; color: var(--primary-color);">
+                        Our Worship Pattern</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 1.05rem;">We strive to
+                        follow the simple, beautiful pattern of worship described in the New Testament. Here is what we
+                        do when we gather together:</p>
+
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div style="display: flex; gap: 16px;">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary-color); flex-shrink: 0; margin-top: 4px;">
+                                1</div>
+                            <div>
+                                <h4
+                                    style="font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; margin-bottom: 4px;">
+                                    A cappella Singing</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0;">Our
+                                    congregational singing is unaccompanied by mechanical instruments of music. Every
+                                    voice blends in simple harmony, following the command to "sing and make melody in
+                                    your heart to the Lord" (Ephesians 5:19).</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 16px;">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary-color); flex-shrink: 0; margin-top: 4px;">
+                                2</div>
+                            <div>
+                                <h4
+                                    style="font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; margin-bottom: 4px;">
+                                    Systematic Bible Preaching</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0;">A Bible-focused,
+                                    practical lesson of 30-40 minutes is delivered. We verify all teachings against
+                                    scripture and provide verse references so everyone can follow along.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 16px;">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary-color); flex-shrink: 0; margin-top: 4px;">
+                                3</div>
+                            <div>
+                                <h4
+                                    style="font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; margin-bottom: 4px;">
+                                    Congregational Prayers</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0;">We are led in
+                                    prayer by different brothers in the congregation. We pray for spiritual growth,
+                                    healing for the sick, strength for our families, and peace in our nation.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 16px;">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary-color); flex-shrink: 0; margin-top: 4px;">
+                                4</div>
+                            <div>
+                                <h4
+                                    style="font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; margin-bottom: 4px;">
+                                    The Lord's Supper</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0;">We partake of
+                                    communion (unleavened bread and the fruit of the vine) every Sunday, following the
+                                    New Testament practice of early Christians (Acts 20:7) to remember the sacrifice of
+                                    Jesus Christ.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 16px;">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary-color); flex-shrink: 0; margin-top: 4px;">
+                                5</div>
+                            <div>
+                                <h4
+                                    style="font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; margin-bottom: 4px;">
+                                    Voluntary Contribution</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0;">On Sundays,
+                                    members contribute financially to support the church's local evangelistic and
+                                    benevolent works (1 Corinthians 16:1-2). Visitors are not asked nor expected to
+                                    give.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side info: Parking, Attire, Guidelines -->
+                <div style="display: flex; flex-direction: column; gap: 30px;">
+                    <!-- Attire Guideline -->
+                    <div class="card"
+                        style="border-left: 5px solid var(--secondary-color); background: var(--card-bg);">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <svg viewBox="0 0 24 24" stroke="var(--secondary-color)" stroke-width="2" fill="none"
+                                style="width: 28px; height: 28px; stroke-linecap: round; stroke-linejoin: round;">
+                                <path
+                                    d="M20.38 3.46L16 2.14a1 1 0 0 0-1 0L3.62 9.65a1 1 0 0 0-.62.92v9.86a1 1 0 0 0 .62.92L15 21.86a1 1 0 0 0 1 0l4.38-1.32a1 1 0 0 0 .62-.92v-15.3a1 1 0 0 0-.62-.92z">
+                                </path>
+                                <path d="M9 9h6v6H9z"></path>
+                            </svg>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.4rem; margin: 0;">Attire
+                                Guidelines</h3>
+                        </div>
+                        <p style="color: var(--text-secondary); margin: 0; font-size: 0.95rem;">There is no formal dress
+                            code. You will see some people wearing traditional Sunday attire (collared shirts, slacks,
+                            or dresses) and others in neat, casual clothes. You are welcome to wear whatever makes you
+                            feel comfortable for worship.</p>
+                    </div>
+
+                    <!-- Helpful Tips -->
+                    <div class="card" style="border-left: 5px solid var(--secondary-color); background: var(--card-bg);">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <svg viewBox="0 0 24 24" stroke="var(--secondary-color)" stroke-width="2" fill="none"
+                                style="width: 28px; height: 28px; stroke-linecap: round; stroke-linejoin: round;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <h3 style="font-family: var(--font-heading); font-size: 1.4rem; margin: 0;">Helpful Guest
+                                Tips</h3>
+                        </div>
+                        <ul
+                            style="color: var(--text-secondary); font-size: 0.95rem; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+                            <li><strong>Open Bibles:</strong> We study with open Bibles. Feel free to bring your own, or
+                                use one of ours.</li>
+                            <li><strong>No Singling Out:</strong> We do not ask visitors to stand up, wear badges, or
+                                speak. You are our honored guest, and you can participate at whatever level you choose.
+                            </li>
+                            <li><strong>Children Welcome:</strong> We have safe, welcoming Bible classes for children of
+                                all ages. Feel free to bring your family!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Sermons & Media Hub Section
+         ========================================== -->
+    <section class="section hidden" id="sermons">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sermons & Media Hub</h2>
+                <p>Listen, download, and study recent scripture expositions delivered by our local preachers.</p>
+            </div>
+
+            <!-- Categories Filter -->
+            <div class="sermons-filter-bar">
+                <button class="filter-btn active" data-filter="all">All Materials</button>
+                <button class="filter-btn" data-filter="faith">Christian Faith</button>
+                <button class="filter-btn" data-filter="doctrine">Scriptural Doctrine</button>
+                <button class="filter-btn" data-filter="outreach">Community Outreach</button>
+            </div>
+
+            <!-- Modern Audio / Media Player Mockup -->
+            <div class="media-player-container">
+                <div class="player-visual">
+                    <!-- Headphone / Sound wave SVG -->
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                        <path
+                            d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z">
+                        </path>
+                    </svg>
+                    <span class="now-playing-label">Now Broadcasting</span>
+                </div>
+
+                <div class="player-controls-panel">
+                    <h3 class="current-sermon-title">Walking in the Light of His Word</h3>
+                    <div class="current-sermon-meta">Brother Dayne Pabillon • May 31, 2026 • 38:15</div>
+
+                    <div class="custom-audio-player">
+                        <!-- Timeline -->
+                        <div class="player-timeline">
+                            <span class="playback-time">13:22</span>
+                            <div class="timeline-bar" id="timelineBar">
+                                <div class="timeline-progress" id="timelineProgress"></div>
+                            </div>
+                            <span class="total-duration">38:15</span>
+                        </div>
+
+                        <!-- Buttons Panel -->
+                        <div class="player-buttons">
+                            <!-- Prev -->
+                            <button class="player-btn" aria-label="Skip backward 10 seconds">
+                                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                                    <line x1="5" y1="19" x2="5" y2="5"></line>
+                                </svg>
+                            </button>
+                            <!-- Play -->
+                            <button class="player-btn player-btn-play" id="playerPlayBtn"
+                                aria-label="Play or Pause Sermon">
+                                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                            </button>
+                            <!-- Next -->
+                            <button class="player-btn" aria-label="Skip forward 10 seconds">
+                                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                                    <line x1="19" y1="5" x2="19" y2="19"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sermons Grid Display -->
+            <div class="sermons-grid" id="sermonsGrid">
+                <!-- Rendered dynamically by app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Ministries Grid Section | In this section please fix some of the formats and stuff, as this is a working progress. You know the Idead AI.
+         ========================================== -->
+    <section class="section hidden" id="ministries">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Church Ministries</h2>
+                <p>Providing pathways for every member of the family to learn scriptural truths and serve our local
+                    Talisay communities.</p>
+            </div>
+
+            <div class="ministries-grid">
+                <!-- Youth Ministry Card -->
+                <div class="card ministry-card">
+                    <div class="ministry-image-placeholder ministry-youth-bg">
+                        <!-- Custom Bible SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>Youth & Bible Classes</h3>
+                        <p>We nurture our kids and youth in the discipline and instruction of the Lord. Systematic
+                            Sunday classes designed to cultivate strong faith, purity, and active Bible study habits.
+                        </p>
+                        <a href="#contact" class="btn btn-outline btn-nav-trigger" data-section="contact"
+                            id="ministryYouthBtn"></a>
+                    </div>
+                </div>
+
+                <!-- Community Care Card -->
+                <div class="card ministry-card">
+                    <div class="ministry-image-placeholder ministry-community-bg">
+                        <!-- Heart / Care SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>Feeding Programs</h3>
+                        <p></p> <!-- Lets not add this yet, only gospel outreach and bible classes-->
+                        <a href="#contact" class="btn btn-outline btn-nav-trigger" data-section="contact"
+                            id="ministryCareBtn"></a>
+                    </div>
+                </div>
+
+                <!-- Outreach & Home studies Card -->
+                <div class="card ministry-card">
+                    <div class="ministry-image-placeholder ministry-outreach-bg">
+                        <!-- Globe / Map SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>Evangelism</h3>
+                        <p>Taking the Great Commission seriously. We offer personalized, quiet, one-on-one home Bible
+                            studies in English, Tagalog, or Cebuano. Let us study God's word in your living room.</p>
+                        <a href="#contact" class="btn btn-outline btn-nav-trigger" data-section="contact"
+                            id="ministryOutreachBtn"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Events Calendar Section | In this section please remove the yellow dots and a way for me to update the calendar without touching the codes.
+         ========================================== -->
+    <section class="section hidden" id="calendar">
+        <div class="container">
+            <div class="section-header">
+                <h2>Assemblies & Events Calendar</h2>
+                <p>Keep track of worship assemblies, specialized Bible conferences, youth devotionals, and benevolent
+                    outreach works.</p>
+            </div>
+
+            <div class="calendar-layout">
+                <!-- JS Driven Interactive Calendar Grid Box -->
+                <div class="calendar-engine" id="calendarEngine">
+                    <div class="calendar-control-header">
+                        <div class="calendar-month-year" id="calendarMonthYear">May 2026</div>
+                        <!-- Simple visual navigations (aesthetic only since we stay locked on active month) -->
+                        <div style="display:flex; gap:8px;">
+                            <button class="player-btn" style="width:36px; height:36px;" aria-label="Previous Month"><svg
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg></button>
+                            <button class="player-btn" style="width:36px; height:36px;" aria-label="Next Month"><svg
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg></button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-grid-header">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                    </div>
+
+                    <div class="calendar-days-container" id="calendarDays">
+                        <!-- Loaded dynamically by app.js -->
+                    </div>
+                </div>
+
+                <!-- Event Details Panel side pane -->
+                <div class="calendar-events-list" id="calendarEventsList">
+                    <div class="events-list-container" id="eventsListContainer">
+                        <!-- Loaded dynamically based on day clicked by app.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- ==========================================
+         Gallery Section
+         ========================================== -->
+    <section class="section hidden" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Church Gallery</h2>
+                <p>Memories and milestones of our walk of faith together in Talisay City, Cebu.</p>
+            </div>
+
+            <!-- Gallery Filters -->
+            <div class="gallery-filters" style="display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap;">
+                <button class="btn filter-btn active" data-gallery-filter="all" style="padding: 8px 20px; font-size: 0.85rem; font-weight: 600; border-radius: var(--border-radius-sm); background: var(--primary-color); color: #ffffff;">All Photos</button>
+                <button class="btn filter-btn btn-outline" data-gallery-filter="anniversary" style="padding: 8px 20px; font-size: 0.85rem; font-weight: 600; border-radius: var(--border-radius-sm);">22nd Anniversary</button>
+                <button class="btn filter-btn btn-outline" data-gallery-filter="fellowship" style="padding: 8px 20px; font-size: 0.85rem; font-weight: 600; border-radius: var(--border-radius-sm);">Worship & Fellowship</button>
+                <button class="btn filter-btn btn-outline" data-gallery-filter="outreach" style="padding: 8px 20px; font-size: 0.85rem; font-weight: 600; border-radius: var(--border-radius-sm);">Home Bible Studies</button>
+                <button class="btn filter-btn btn-outline" data-gallery-filter="community" style="padding: 8px 20px; font-size: 0.85rem; font-weight: 600; border-radius: var(--border-radius-sm);">Community Outreach</button>
+                <button class="btn filter-btn btn-outline" data-gallery-filter="baptism" style="padding: 8px 20px; font-size: 0.85rem; font-weight: 600; border-radius: var(--border-radius-sm);">Baptisms</button>
+                <button class="btn filter-btn btn-outline" data-gallery-filter="kids" style="padding: 8px 20px; font-size: 0.85rem; font-weight: 600; border-radius: var(--border-radius-sm);">Kids Ministry</button>
+                <button class="btn filter-btn btn-outline" data-gallery-filter="ladies" style="padding: 8px 20px; font-size: 0.85rem; font-weight: 600; border-radius: var(--border-radius-sm);">Ladies Ministry</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+                <!-- Populated dynamically by app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Contact & Interactive Cebu Map
+         ========================================== -->
+    <section class="section hidden" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact & Location</h2>
+                <p>We welcome you to visit our assemblies in Tabunoc or connect with us online through our official channels.</p>
+            </div>
+
+            <div class="contact-layout">
+                <!-- Info cards list -->
+                <div class="contact-info-list">
+                    <div class="contact-detail-card">
+                        <div class="icon-box">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Church Building</h4>
+                            <p> Tabunoc Quilong Quilong Building, 3rd Door,<br>Talisay
+                                City, Cebu, Philippines 6045
+                            </p>
+                        </div>
+                    </div>
+
+                    <a href="https://m.me/100064682527749" target="_blank" class="contact-detail-card" style="text-decoration: none; color: inherit; display: flex;">
+                        <div class="icon-box">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Messenger</h4>
+                            <p style="color: var(--primary-color); text-decoration: underline; font-weight: 600; margin: 0;">Message us on Messenger</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.facebook.com/profile.php?id=100064682527749" target="_blank" class="contact-detail-card" style="text-decoration: none; color: inherit; display: flex;">
+                        <div class="icon-box">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Visit our Page!</h4>
+                            <p style="color: var(--primary-color); text-decoration: underline; font-weight: 600; margin: 0;">Church of Christ - Tabunoc</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Leaflet Interactive Map Container -->
+                <div id="map"
+                    style="width: 100%; height: 100%; min-height: 380px; border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); z-index: 1;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Footer & Social Anchors
+         ========================================== -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand-column">
+                <div class="logo">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 32px; height: 32px;">
+                        <circle cx="50" cy="50" r="40" stroke="#d4af37" stroke-width="3" stroke-dasharray="6 3" />
+                        <path d="M50 20 V80 M32 42 H68" stroke="#d4af37" stroke-width="6" stroke-linecap="round" />
+                    </svg>
+                    <span
+                        style="font-family: var(--font-heading); font-weight: 700; color: var(--primary-color);">Church
+                        of Christ</span>
+                </div>
+                <p>Restoring the pattern of New Testament Christianity in Tabunoc, Talisay City, Cebu since 2026.
+                    Committed to scripture, loving community fellowship, and active faith.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Visit our church Facebook page">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Watch church broadcasts on YouTube">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M23.498 6.163c-.272-.98-1.04-1.755-2.02-2.027C19.683 3.666 12 3.666 12 3.666s-7.683 0-9.478.47C1.54 4.408.77 5.183.5 6.163.032 7.96 0 12 0 12s.032 4.04.5 5.837c.272.98 1.04 1.755 2.02 2.027C4.317 20.334 12 20.334 12 20.334s7.683 0 9.478-.47c.98-.272 1.748-1.047 2.02-2.027.468-1.797.5-5.837.5-5.837s-.032-4.04-.5-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer Columns Links -->
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <div class="footer-links">
+                    <a href="#home" class="footer-nav-link" data-section="home">Home</a>
+                    <a href="#about" class="footer-nav-link" data-section="about">About Our Beliefs</a>
+                    <a href="#leadership" class="footer-nav-link" data-section="leadership">Leadership Team</a>
+                    <a href="#expect" class="footer-nav-link" data-section="what-to-expect">What to Expect</a>
+                    <a href="#sermons" class="footer-nav-link" data-section="sermons">Sermons & Media</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Connect</h4>
+                <div class="footer-links">
+                    <a href="#ministries" class="footer-nav-link" data-section="ministries">Our Ministries</a>
+                    <a href="#calendar" class="footer-nav-link" data-section="calendar">Assemblies Calendar</a>
+                    <a href="#gallery" class="footer-nav-link" data-section="gallery">Church Gallery</a>
+                    <a href="#contact" class="footer-nav-link" data-section="contact">Contact Location</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Assembly Schedules</h4>
+                <p style="font-size: 0.9rem; margin-bottom: 8px; color: var(--text-secondary);"><strong>Sunday
+                        Morning:</strong><br>10:00 AM Bible Classes<br>11:00 AM Worship Assembly</p>
+
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Church of Christ - Tabunoc, Talisay City, Cebu, Philippines. All Rights Reserved.</p>
+            <p>Built scripturally following the New Testament Pattern.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal for Gallery -->
+    <div class="lightbox-modal" id="lightboxModal">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose">&times;</button>
+            <img src="" alt="Full view" class="lightbox-img" id="lightboxImg">
+            <div class="lightbox-caption" id="lightboxCaption">Caption text</div>
+        </div>
+    </div>
+
+    <!-- Leaflet.js Interactive Map Engine -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Supabase JS Client SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- App JavaScript Logic -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
